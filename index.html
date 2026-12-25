@@ -2,42 +2,100 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a30"><title>BRUMEOS — NOVA Virtual PC</title>
+<meta name="theme-color" content="#101a30">
+<title>BRUMEOS 2.0 — Linux Virtual Machine</title>
 <style>
-:root{--accent:#77b7ff;--glass:rgba(15,24,43,.94);--line:#ffffff20;--text:#f4f7ff;--muted:#aebbd1}
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:#091225;overflow:hidden}
-#desktop{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 20%,#315b8b 0,#1a3559 30%,#0b162b 72%,#070d19 100%)}
-.brand{position:absolute;top:25px;left:28px;font-size:13px;letter-spacing:4px;font-weight:700;color:#d7e7ff}.brand small{display:block;letter-spacing:1px;color:#9fb5d5;margin-top:7px;font-weight:400}
-.icons{position:absolute;top:88px;left:18px;display:grid;gap:12px}.deskicon{width:88px;border:0;background:transparent;color:white;display:grid;justify-items:center;gap:6px;padding:9px;border-radius:10px;cursor:pointer;font-size:12px}.deskicon:hover{background:#ffffff19}.glyph{font-size:30px}
-#taskbar{position:absolute;bottom:0;left:0;right:0;height:58px;background:#070d1bd9;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:12px;z-index:1000}
-#start{border:1px solid var(--line);background:#ffffff12;color:white;border-radius:11px;padding:9px 14px;font-weight:700;cursor:pointer}#tasktitle{font-size:13px;color:#c2cee0}.spacer{flex:1}#clock{text-align:right;font-size:13px;line-height:1.45}
-#startmenu{display:none;position:absolute;bottom:68px;left:14px;width:290px;padding:17px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:16px;z-index:1100;box-shadow:0 20px 60px #0009}#startmenu.open{display:block}.appbtn{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:9px;color:white;background:transparent;text-align:left;cursor:pointer}.appbtn:hover{background:#ffffff15}.appbtn span{font-size:21px}
-.window{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(700px,calc(100vw - 24px));height:min(460px,calc(100dvh - 100px));background:var(--glass);border:1px solid #ffffff2b;border-radius:14px;box-shadow:0 25px 80px #0009;display:none;overflow:hidden;z-index:20}.window.show{display:flex;flex-direction:column}.titlebar{height:43px;flex:none;display:flex;align-items:center;padding:0 13px;background:#ffffff0a;border-bottom:1px solid var(--line);font-size:13px;font-weight:650;cursor:move}.titlebar .spacer{flex:1}.wincontrols{display:flex;gap:7px}.wincontrols button{width:25px;height:25px;border:0;border-radius:7px;color:white;background:#ffffff15;cursor:pointer}.wincontrols button:last-child{background:#c84d5b}
-.content{padding:19px;overflow:auto;flex:1}.muted{color:var(--muted);font-size:13px}.tilegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin-top:17px}.tile{padding:15px;border:1px solid var(--line);border-radius:12px;background:#ffffff09}.file{padding:13px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.file span{font-size:22px}.action{border:1px solid #ffffff25;background:#ffffff12;color:white;padding:9px 13px;border-radius:8px;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#071326;font-weight:700}
-#terminalout{background:#050a12;border-radius:9px;padding:13px;min-height:220px;font:13px/1.7 Consolas,monospace;color:#b8f5c5;white-space:pre-wrap}#cmd{width:100%;margin-top:9px;padding:11px;background:#080e19;border:1px solid var(--line);border-radius:8px;color:white;font:13px Consolas}
-.setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.notice{padding:12px;border-radius:9px;background:#f0b84b18;border:1px solid #f0b84b55;color:#ffdc91;font-size:13px;margin-top:14px}
-@media(max-width:520px){.window{height:calc(100dvh - 92px);top:46%}.content{padding:13px}.brand{left:17px}.icons{left:7px}}
-</style></head>
-<body><main id="desktop">
-<div class="brand">BRUME<span style="color:var(--accent)">OS</span> <span style="opacity:.7">/ NOVA VIRTUAL PC</span><small>ENVIRONNEMENT DE BUREAU SIMULÉ</small></div>
-<div class="icons">
-<button class="deskicon" onclick="openWin('files')"><span class="glyph">📁</span>Fichiers</button>
-<button class="deskicon" onclick="openWin('web')"><span class="glyph">🌐</span>NOVA Web</button>
-<button class="deskicon" onclick="openWin('terminal')"><span class="glyph">⌨️</span>Terminal</button>
-<button class="deskicon" onclick="openWin('settings')"><span class="glyph">⚙️</span>Paramètres</button>
+:root{--accent:#80c5ff;--panel:#101b30;--line:#ffffff25;--text:#f4f7ff;--muted:#aebbd1}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#091225;color:var(--text)}
+#desktop{min-height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 20%,#315b8b 0,#1a3559 30%,#0b162b 72%,#070d19 100%);padding:24px 28px 85px}
+.brand{font-size:14px;letter-spacing:4px;font-weight:700}.brand small{display:block;letter-spacing:1px;color:#a9bddb;margin-top:7px;font-weight:400}
+.hero{max-width:850px;margin:10vh auto 0;text-align:center}.hero h1{font-size:clamp(30px,5vw,54px);margin:0 0 12px}.hero p{color:#c3d2e7;line-height:1.6}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.btn{border:1px solid var(--line);background:#ffffff12;color:white;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:600}.btn.primary{background:var(--accent);color:#081326;border-color:var(--accent)}.btn:disabled{opacity:.5;cursor:not-allowed}
+#taskbar{position:fixed;bottom:0;left:0;right:0;height:58px;background:#070d1beF;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:14px;z-index:20}
+#status{font-size:13px;color:#c6d3e6}.spacer{flex:1}#clock{font-size:13px;text-align:right}
+.panel{max-width:1000px;margin:20px auto;background:#0b1425eF;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 22px 65px #0008}
+.panel h2{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+#vmShell{display:none}#vmShell.visible{display:block}
+#screen_container{background:#000;min-height:280px;max-height:65vh;overflow:auto;border:1px solid #52627b;border-radius:8px;margin-top:14px;padding:8px}
+#screen_container>div{white-space:pre;font:14px/14px monospace;color:#ddd}
+#screen_container canvas{max-width:100%;height:auto;image-rendering:pixelated}
+#log{white-space:pre-wrap;background:#050a12;border-radius:8px;padding:10px;color:#a9e6ba;font:12px/1.5 Consolas,monospace;max-height:110px;overflow:auto;margin-top:12px}
+.notice{padding:12px;border-radius:9px;background:#f0b84b18;border:1px solid #f0b84b55;color:#ffdc91;font-size:13px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.tile{padding:15px;border:1px solid var(--line);border-radius:11px;background:#ffffff09}.tile b{display:block;margin-bottom:6px}
+a{color:#9bd1ff}
+@media(max-width:600px){#desktop{padding:18px 14px 80px}.hero{margin-top:7vh}.panel{padding:14px}#screen_container{min-height:220px}}
+</style>
+</head>
+<body>
+<main id="desktop">
+<div class="brand">BRUME<span style="color:var(--accent)">OS</span> <span style="opacity:.7">/ VIRTUAL PC 2.0</span><small>ÉMULATION X86 DANS LE NAVIGATEUR</small></div>
+<section class="hero">
+<h1>Ton ordinateur dans ton ordinateur.</h1>
+<p>BRUMEOS 2.0 ajoute un véritable émulateur de PC x86 exécuté dans le navigateur grâce à WebAssembly. Il peut démarrer un petit système Linux indépendant du ChromeOS hôte.</p>
+<div class="actions">
+<button class="btn primary" id="bootBtn" onclick="bootVM()">▶ Démarrer la machine Linux</button>
+<button class="btn" onclick="showInfo()">À propos</button>
 </div>
-<section class="window" id="files"><div class="titlebar">📁 &nbsp; Explorateur de fichiers<span class="spacer"></span><div class="wincontrols"><button onclick="closeWin('files')">×</button></div></div><div class="content"><h2>Mes fichiers</h2><p class="muted">Espace de fichiers de démonstration</p><div class="file"><span>📂</span><b>Documents</b></div><div class="file"><span>🖼️</span><b>Images</b></div><div class="file"><span>⬇️</span><b>Téléchargements</b></div><div class="notice">Ces dossiers sont simulés : aucun fichier de ChromeOS n'est modifié.</div></div></section>
-<section class="window" id="web"><div class="titlebar">🌐 &nbsp; NOVA Web<span class="spacer"></span><div class="wincontrols"><button onclick="closeWin('web')">×</button></div></div><div class="content"><h2>NOVA Web</h2><p class="muted">Ouvre un site dans un nouvel onglet du navigateur.</p><div style="display:flex;gap:8px;margin-top:18px"><input id="url" placeholder="https://example.com" style="flex:1;min-width:0;padding:11px;border-radius:8px;border:1px solid var(--line);background:#080e19;color:white"><button class="action primary" onclick="goUrl()">Ouvrir</button></div><div class="notice">Ce module est un lanceur de sites, pas un navigateur indépendant.</div></div></section>
-<section class="window" id="terminal"><div class="titlebar">⌨️ &nbsp; Terminal NOVA<span class="spacer"></span><div class="wincontrols"><button onclick="closeWin('terminal')">×</button></div></div><div class="content"><h2>Terminal</h2><div id="terminalout">BRUMEOS / NOVA Virtual PC 1.0<br>Terminal de démonstration sécurisé.<br>Tape help pour les commandes disponibles.<br><br>nova&gt; </div><input id="cmd" placeholder="Commande puis Entrée" onkeydown="if(event.key==='Enter')runCmd()"></div></section>
-<section class="window" id="settings"><div class="titlebar">⚙️ &nbsp; Paramètres<span class="spacer"></span><div class="wincontrols"><button onclick="closeWin('settings')">×</button></div></div><div class="content"><h2>Paramètres du bureau</h2><p class="muted">Personnalisation locale de l'interface NOVA.</p><div class="setting"><div><b>Transparence</b><div class="muted">Effet de verre sur les fenêtres</div></div><input type="checkbox" checked onchange="document.querySelectorAll('.window').forEach(w=>w.style.backdropFilter=this.checked?'blur(16px)':'none')"></div><div class="setting"><div><b>Mode compact</b><div class="muted">Interface simplifiée</div></div><input type="checkbox"></div><div class="setting"><div><b>Version</b><div class="muted">NOVA Virtual PC 1.0</div></div><span class="muted">Stable</span></div><div class="notice">Ces réglages n'affectent pas les paramètres, permissions ou restrictions de ChromeOS.</div></div></section>
-<div id="startmenu"><b style="display:block;margin:0 10px 12px">BRUMEOS — MENU</b><button class="appbtn" onclick="openWin('files')"><span>📁</span> Explorateur de fichiers</button><button class="appbtn" onclick="openWin('web')"><span>🌐</span> NOVA Web</button><button class="appbtn" onclick="openWin('terminal')"><span>⌨️</span> Terminal</button><button class="appbtn" onclick="openWin('settings')"><span>⚙️</span> Paramètres</button><p class="muted" style="margin:12px 10px 0">Session locale · Simulation</p></div>
-<div id="taskbar"><button id="start" onclick="document.getElementById('startmenu').classList.toggle('open')">✦ BRUMEOS</button><span id="tasktitle">Bureau</span><div class="spacer"></div><div id="clock"></div></div>
+<div class="muted">État : <strong id="state">Arrêtée</strong> · Mémoire invitée : 256 Mo · Architecture : x86</div>
+</section>
+<section id="vmShell" class="panel">
+<h2>🖥️ Console de la machine virtuelle</h2>
+<p class="muted">Clique dans l'écran pour donner le clavier à Linux. Pour récupérer le clavier, clique hors de l'écran.</p>
+<div class="actions" style="justify-content:flex-start;margin:12px 0">
+<button class="btn" id="stopBtn" onclick="stopVM()" disabled>■ Arrêter</button>
+<button class="btn" onclick="resetVM()" id="resetBtn" disabled>↻ Redémarrer</button>
+</div>
+<div id="screen_container"><div></div><canvas style="display:none"></canvas></div>
+<div id="log">BRUMEOS : prêt à démarrer.</div>
+<div class="notice">Premier démarrage : le navigateur doit télécharger l'émulateur, le BIOS et l'image Linux. Cela peut prendre un moment et consommer plusieurs dizaines de Mo. Garde cet onglet ouvert.</div>
+</section>
+<section class="panel">
+<h2>Ce qui est réellement virtualisé</h2>
+<div class="grid">
+<div class="tile"><b>CPU x86 émulé</b><span class="muted">Instructions processeur exécutées par l'émulateur WebAssembly.</span></div>
+<div class="tile"><b>BIOS et démarrage</b><span class="muted">Un BIOS virtuel démarre un média Linux invité.</span></div>
+<div class="tile"><b>Mémoire isolée</b><span class="muted">La machine invitée utilise une mémoire réservée dans l'onglet.</span></div>
+<div class="tile"><b>ChromeOS protégé</b><span class="muted">L'émulateur ne déverrouille pas les réglages administrateur et ne réinitialise pas le Chromebook.</span></div>
+</div>
+<p class="muted" style="margin-top:16px">Moteur : <a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86 (projet open source)</a>. Image Linux de démonstration hébergée par le projet v86.</p>
+</section>
+<div id="taskbar"><b>✦ BRUMEOS</b><span id="status">Machine virtuelle prête</span><div class="spacer"></div><div id="clock"></div></div>
 </main>
 <script>
-function openWin(id){document.getElementById('startmenu').classList.remove('open');document.querySelectorAll('.window').forEach(w=>w.classList.remove('show'));let w=document.getElementById(id);w.classList.add('show');document.getElementById('tasktitle').textContent=w.querySelector('.titlebar').innerText.replace('×','').trim()}
-function closeWin(id){document.getElementById(id).classList.remove('show');document.getElementById('tasktitle').textContent='Bureau'}
-function goUrl(){let v=document.getElementById('url').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener')}
-function runCmd(){let el=document.getElementById('cmd'),out=document.getElementById('terminalout'),v=el.value.trim(),s=v.toLowerCase(),r='';if(s==='help')r='Commandes : help, about, date, clear, whoami, ls';else if(s==='about')r='NOVA Virtual PC 1.0 — bureau simulé dans le navigateur.';else if(s==='date')r=new Date().toLocaleString('fr-CA');else if(s==='whoami')r='nova-user (session simulée)';else if(s==='ls')r='Documents/   Images/   Téléchargements/';else if(s==='clear'){out.textContent='NOVA Terminal\nnova> ';el.value='';return}else if(v)r='Commande inconnue. Tape help.';out.textContent+=v+'\n'+r+'\n\nnova> ';el.value='';out.scrollTop=out.scrollHeight}
-function tick(){let d=new Date();document.getElementById('clock').innerHTML=d.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('fr-CA')}tick();setInterval(tick,1000);
-document.querySelectorAll('.titlebar').forEach(bar=>{let w=bar.parentElement,drag=false,dx=0,dy=0;bar.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;drag=true;let r=w.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;bar.setPointerCapture(e.pointerId)});bar.addEventListener('pointermove',e=>{if(!drag)return;w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-w.offsetHeight-58,e.clientY-dy))+'px';w.style.transform='none'});bar.addEventListener('pointerup',()=>drag=false)});
-</script></body></html>
+let emulator=null,booting=false;
+const V86_BASE="https://copy.sh/v86/";
+const LINUX_ISO="https://i.copy.sh/linux.iso";
+function setState(s){document.getElementById("state").textContent=s;document.getElementById("status").textContent=s}
+function log(s){const el=document.getElementById("log");el.textContent+="\n"+s;el.scrollTop=el.scrollHeight}
+function showInfo(){document.getElementById("vmShell").classList.add("visible");document.getElementById("vmShell").scrollIntoView({behavior:"smooth"});log("BRUMEOS 2.0 utilise v86 pour émuler un ordinateur x86 dans le navigateur.")}
+async function bootVM(){
+ if(booting||emulator)return;
+ booting=true;document.getElementById("vmShell").classList.add("visible");document.getElementById("bootBtn").disabled=true;document.getElementById("stopBtn").disabled=false;document.getElementById("resetBtn").disabled=false;
+ setState("Chargement du moteur…");log("Chargement de v86…");
+ try{
+  if(!window.V86){
+   await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=V86_BASE+"build/libv86.js";s.onload=resolve;s.onerror=()=>reject(new Error("Impossible de charger le moteur v86. Vérifie la connexion."));document.head.appendChild(s)});
+  }
+  setState("Démarrage de Linux…");log("Moteur chargé. Téléchargement du BIOS et de l'image Linux…");
+  emulator=new window.V86({
+   wasm_path:V86_BASE+"build/v86.wasm",
+   memory_size:256*1024*1024,
+   vga_memory_size:8*1024*1024,
+   screen_container:document.getElementById("screen_container"),
+   bios:{url:V86_BASE+"bios/seabios.bin"},
+   vga_bios:{url:V86_BASE+"bios/vgabios.bin"},
+   cdrom:{url:LINUX_ISO},
+   autostart:true
+  });
+  emulator.add_listener("emulator-ready",()=>{setState("Émulateur prêt — Linux démarre");log("Émulateur prêt. Attends l'écran de démarrage Linux.")});
+  emulator.add_listener("emulator-started",()=>{setState("En fonctionnement");log("La machine virtuelle a démarré.")});
+  emulator.add_listener("download-progress",e=>{if(e&&e.loaded&&e.total) setState("Téléchargement "+Math.round(e.loaded/e.total*100)+" %")});
+  emulator.add_listener("emulator-stopped",()=>{setState("Arrêtée")});
+ }catch(e){setState("Erreur de démarrage");log("ERREUR : "+e.message);emulator=null;document.getElementById("bootBtn").disabled=false;document.getElementById("stopBtn").disabled=true;document.getElementById("resetBtn").disabled=true}
+ finally{booting=false}
+}
+function stopVM(){if(emulator){try{emulator.stop()}catch(e){}emulator=null}setState("Arrêtée");log("Machine arrêtée.");document.getElementById("bootBtn").disabled=false;document.getElementById("stopBtn").disabled=true;document.getElementById("resetBtn").disabled=true}
+function resetVM(){if(!emulator)return;try{emulator.stop();emulator.run();setState("Redémarrage demandé");log("Redémarrage de la machine.")}catch(e){log("Impossible de redémarrer : "+e.message)}}
+function tick(){const d=new Date();document.getElementById("clock").textContent=d.toLocaleTimeString("fr-CA",{hour:"2-digit",minute:"2-digit"})+" · "+d.toLocaleDateString("fr-CA")}tick();setInterval(tick,1000);
+</script>
+</body></html>
